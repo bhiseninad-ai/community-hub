@@ -1,0 +1,1298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community Hub - Full Featured</title>
+    <style>
+        :root {
+            --primary: #2D5F4C;
+            --primary-light: #4A8B6F;
+            --accent: #E8956C;
+            --background: #FAF8F5;
+            --surface: #FFFFFF;
+            --text: #2C2C2C;
+            --text-light: #6B6B6B;
+            --border: #E5DED3;
+            --shadow: rgba(45, 95, 76, 0.08);
+            --shadow-hover: rgba(45, 95, 76, 0.15);
+            --success: #4CAF50;
+            --error: #F44336;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--background);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* Login Screen */
+        .login-screen {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+        }
+
+        .login-card {
+            background: var(--surface);
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 420px;
+            width: 90%;
+        }
+
+        .login-card h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        .login-card .subtitle {
+            color: var(--text-light);
+            margin-bottom: 30px;
+        }
+
+        /* Header */
+        header {
+            background: var(--surface);
+            border-bottom: 2px solid var(--border);
+            padding: 1.5rem 0;
+            box-shadow: 0 2px 12px var(--shadow);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-badge {
+            background: var(--primary);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .admin-badge {
+            background: var(--accent);
+        }
+
+        /* Navigation */
+        nav {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-tabs {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            overflow-x: auto;
+        }
+
+        .nav-tab {
+            padding: 1rem 1.5rem;
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--text-light);
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+
+        .nav-tab:hover {
+            color: var(--primary);
+            background: rgba(45, 95, 76, 0.05);
+        }
+
+        .nav-tab.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+            background: rgba(45, 95, 76, 0.05);
+        }
+
+        /* Main Content */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 20px;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Form Elements */
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--text);
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 0.875rem;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(45, 95, 76, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        /* Buttons */
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn:hover {
+            background: var(--primary-light);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px var(--shadow-hover);
+        }
+
+        .btn-small {
+            padding: 0.5rem 1rem;
+            font-size: 0.9rem;
+        }
+
+        .btn-secondary {
+            background: var(--accent);
+        }
+
+        .btn-danger {
+            background: var(--error);
+        }
+
+        /* Cards */
+        .card {
+            background: var(--surface);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--border);
+            box-shadow: 0 2px 8px var(--shadow);
+            transition: all 0.3s;
+        }
+
+        .card:hover {
+            box-shadow: 0 6px 20px var(--shadow-hover);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .card-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        /* Photo Grid */
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .photo-card {
+            background: var(--surface);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px var(--shadow);
+            transition: all 0.3s;
+        }
+
+        .photo-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px var(--shadow-hover);
+        }
+
+        .photo-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .photo-info {
+            padding: 1rem;
+        }
+
+        .photo-caption {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .photo-meta {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        /* File Upload */
+        .file-upload {
+            border: 2px dashed var(--border);
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .file-upload:hover {
+            border-color: var(--primary);
+            background: rgba(45, 95, 76, 0.05);
+        }
+
+        .file-upload input[type="file"] {
+            display: none;
+        }
+
+        .preview-image {
+            max-width: 100%;
+            max-height: 300px;
+            border-radius: 8px;
+            margin-top: 1rem;
+        }
+
+        /* Chat */
+        .chat-container {
+            background: var(--surface);
+            border-radius: 12px;
+            height: 600px;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid var(--border);
+        }
+
+        .chat-header {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border);
+            font-weight: 600;
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1.5rem;
+        }
+
+        .message-bubble {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .message-bubble.own {
+            flex-direction: row-reverse;
+        }
+
+        .message-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        .message-content {
+            max-width: 70%;
+        }
+
+        .message-author {
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .message-text {
+            background: var(--background);
+            padding: 0.75rem 1rem;
+            border-radius: 12px;
+            word-wrap: break-word;
+        }
+
+        .message-bubble.own .message-text {
+            background: var(--primary);
+            color: white;
+        }
+
+        .message-time {
+            font-size: 0.75rem;
+            color: var(--text-light);
+            margin-top: 0.25rem;
+        }
+
+        .chat-input {
+            border-top: 1px solid var(--border);
+            padding: 1rem;
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .chat-input input {
+            flex: 1;
+        }
+
+        /* Events */
+        .event-card {
+            border-left: 4px solid var(--primary);
+        }
+
+        .event-date {
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .event-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Admin Panel */
+        .member-card {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            margin-bottom: 1rem;
+        }
+
+        .member-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .member-info {
+            flex: 1;
+        }
+
+        .member-name {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .member-details {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        .status-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .status-pending {
+            background: #FFF3E0;
+            color: #E65100;
+        }
+
+        .status-approved {
+            background: #E8F5E9;
+            color: #2E7D32;
+        }
+
+        /* Documents */
+        .doc-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .doc-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .doc-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-4px);
+            box-shadow: 0 6px 20px var(--shadow-hover);
+        }
+
+        .doc-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .doc-name {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            word-wrap: break-word;
+        }
+
+        .doc-meta {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 3000;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--surface);
+            border-radius: 16px;
+            padding: 2rem;
+            max-width: 600px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-title {
+            font-size: 1.8rem;
+            color: var(--primary);
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-light);
+            padding: 0.5rem;
+            line-height: 1;
+        }
+
+        .close-btn:hover {
+            color: var(--text);
+        }
+
+        /* Messages */
+        .success-msg {
+            background: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 1rem 0;
+            border: 2px solid #c3e6cb;
+        }
+
+        .error-msg {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 1rem 0;
+            border: 2px solid #f5c6cb;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--text-light);
+        }
+
+        .empty-state-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            opacity: 0.3;
+        }
+
+        /* Loading */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-tabs {
+                overflow-x: auto;
+            }
+
+            .photo-grid, .doc-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .message-content {
+                max-width: 85%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="loginScreen" class="login-screen">
+        <div class="login-card">
+            <h1>🏘️ Welcome Home</h1>
+            <p class="subtitle">Join your townhome community</p>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="loginName" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="loginEmail" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Unit Number</label>
+                    <input type="text" id="loginUnit" placeholder="e.g., A-101" required>
+                </div>
+
+                <button type="submit" class="btn">Request Access</button>
+            </form>
+
+            <div id="loginMessage"></div>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="mainApp" style="display: none;">
+        <header>
+            <div class="header-content">
+                <div class="logo">🏘️ Community Hub</div>
+                <div class="user-info">
+                    <span id="userName" class="user-badge"></span>
+                    <button onclick="logout()" class="btn btn-small btn-secondary">Logout</button>
+                </div>
+            </div>
+        </header>
+
+        <nav>
+            <div class="nav-tabs">
+                <button class="nav-tab active" onclick="switchTab('photos')">📸 Photos</button>
+                <button class="nav-tab" onclick="switchTab('messages')">💬 Messages</button>
+                <button class="nav-tab" onclick="switchTab('events')">📅 Events</button>
+                <button class="nav-tab" onclick="switchTab('documents')">📄 Documents</button>
+                <button class="nav-tab" id="adminTab" style="display: none;" onclick="switchTab('admin')">👥 Admin</button>
+            </div>
+        </nav>
+
+        <main>
+            <!-- Photos Tab -->
+            <div id="photosTab" class="tab-content active">
+                <div class="card-header">
+                    <h2 class="card-title">Community Photos</h2>
+                    <button class="btn btn-small" onclick="openModal('uploadPhoto')">+ Upload Photo</button>
+                </div>
+                <div id="photoGallery" class="photo-grid"></div>
+            </div>
+
+            <!-- Messages Tab -->
+            <div id="messagesTab" class="tab-content">
+                <h2 class="card-title" style="margin-bottom: 1.5rem;">Community Chat</h2>
+                <div class="chat-container">
+                    <div class="chat-header">💬 General Discussion</div>
+                    <div class="chat-messages" id="chatMessages"></div>
+                    <div class="chat-input">
+                        <input type="text" id="messageInput" placeholder="Type a message..." onkeypress="if(event.key==='Enter') sendMessage()">
+                        <button class="btn btn-small" onclick="sendMessage()">Send</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Events Tab -->
+            <div id="eventsTab" class="tab-content">
+                <div class="card-header">
+                    <h2 class="card-title">Upcoming Events</h2>
+                    <button class="btn btn-small" onclick="openModal('createEvent')">+ Create Event</button>
+                </div>
+                <div id="eventsList"></div>
+            </div>
+
+            <!-- Documents Tab -->
+            <div id="documentsTab" class="tab-content">
+                <div class="card-header">
+                    <h2 class="card-title">Shared Documents</h2>
+                    <button class="btn btn-small" onclick="openModal('uploadDocument')">+ Upload Document</button>
+                </div>
+                <div id="documentsList" class="doc-grid"></div>
+            </div>
+
+            <!-- Admin Tab -->
+            <div id="adminTab-content" class="tab-content">
+                <h2 class="card-title" style="margin-bottom: 1.5rem;">Admin Dashboard</h2>
+
+                <div class="card">
+                    <h3 style="margin-bottom: 1rem;">Pending Approvals</h3>
+                    <div id="pendingMembers"></div>
+                </div>
+
+                <div class="card">
+                    <h3 style="margin-bottom: 1rem;">All Members</h3>
+                    <div id="allMembers"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Upload Photo Modal -->
+    <div id="uploadPhotoModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Upload Photo</h3>
+                <button class="close-btn" onclick="closeModal('uploadPhoto')">&times;</button>
+            </div>
+            <form id="photoForm">
+                <div class="form-group">
+                    <label>Caption</label>
+                    <input type="text" id="photoCaption" required>
+                </div>
+                <div class="form-group">
+                    <label>Select Photo</label>
+                    <div class="file-upload" onclick="document.getElementById('photoFile').click()">
+                        <div style="font-size: 3rem; margin-bottom: 1rem;">📸</div>
+                        <p>Click to select photo</p>
+                        <input type="file" id="photoFile" accept="image/*" required>
+                    </div>
+                    <img id="photoPreview" class="preview-image" style="display: none;">
+                </div>
+                <button type="submit" class="btn" id="uploadPhotoBtn">
+                    <span id="uploadText">Upload Photo</span>
+                    <span id="uploadSpinner" class="loading" style="display: none;"></span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Create Event Modal -->
+    <div id="createEventModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Create Event</h3>
+                <button class="close-btn" onclick="closeModal('createEvent')">&times;</button>
+            </div>
+            <form id="eventForm">
+                <div class="form-group">
+                    <label>Event Name</label>
+                    <input type="text" id="eventTitle" required>
+                </div>
+                <div class="form-group">
+                    <label>Date & Time</label>
+                    <input type="datetime-local" id="eventDate" required>
+                </div>
+                <div class="form-group">
+                    <label>Location</label>
+                    <input type="text" id="eventLocation">
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="eventDescription" rows="4"></textarea>
+                </div>
+                <button type="submit" class="btn">Create Event</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Upload Document Modal -->
+    <div id="uploadDocumentModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Upload Document</h3>
+                <button class="close-btn" onclick="closeModal('uploadDocument')">&times;</button>
+            </div>
+            <form id="documentForm">
+                <div class="form-group">
+                    <label>Document Name</label>
+                    <input type="text" id="docName" required>
+                </div>
+                <div class="form-group">
+                    <label>Category</label>
+                    <select id="docCategory" required>
+                        <option value="">Select category</option>
+                        <option value="bylaws">Bylaws & Rules</option>
+                        <option value="financial">Financial Reports</option>
+                        <option value="meeting">Meeting Minutes</option>
+                        <option value="maintenance">Maintenance</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Select File</label>
+                    <div class="file-upload" onclick="document.getElementById('docFile').click()">
+                        <div style="font-size: 3rem; margin-bottom: 1rem;">📄</div>
+                        <p>Click to select document</p>
+                        <input type="file" id="docFile" accept=".pdf,.doc,.docx,.xls,.xlsx" required>
+                    </div>
+                    <p id="docFileName" style="margin-top: 1rem; color: var(--text-light);"></p>
+                </div>
+                <button type="submit" class="btn" id="uploadDocBtn">
+                    <span id="uploadDocText">Upload Document</span>
+                    <span id="uploadDocSpinner" class="loading" style="display: none;"></span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+        // Initialize
+        let dbClient = null;
+        let activeUser = null;
+        let messagesChannel = null;
+
+        // Load on page start
+        window.addEventListener('load', async function() {
+            const url = localStorage.getItem('supabaseUrl');
+            const key = localStorage.getItem('supabaseKey');
+
+            if (!url || !key) {
+                alert('Please run community-setup.html first!');
+                return;
+            }
+
+            dbClient = window.supabase.createClient(url, key);
+            console.log('Supabase initialized');
+
+            const userId = localStorage.getItem('currentUserId');
+            if (userId) {
+                await loadUser(userId);
+            }
+        });
+
+        // Login
+        document.getElementById('loginForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('loginName').value;
+            const email = document.getElementById('loginEmail').value;
+            const unit = document.getElementById('loginUnit').value;
+            const msgDiv = document.getElementById('loginMessage');
+
+            try {
+                const { data: members } = await dbClient.from('members').select('*');
+                const isFirst = !members || members.length === 0;
+
+                const { data, error } = await dbClient
+                    .from('members')
+                    .insert({
+                        name, email, unit,
+                        status: isFirst ? 'approved' : 'pending',
+                        role: isFirst ? 'admin' : 'member'
+                    })
+                    .select()
+                    .single();
+
+                if (error) throw error;
+
+                if (isFirst) {
+                    activeUser = data;
+                    localStorage.setItem('currentUserId', data.id);
+                    showApp();
+                } else {
+                    msgDiv.className = 'success-msg';
+                    msgDiv.innerHTML = '✅ Request submitted! Please wait for admin approval.';
+                }
+            } catch (error) {
+                msgDiv.className = 'error-msg';
+                msgDiv.innerHTML = '❌ ' + error.message;
+            }
+        });
+
+        async function loadUser(userId) {
+            const { data } = await dbClient.from('members').select('*').eq('id', userId).single();
+            if (data && data.status === 'approved') {
+                activeUser = data;
+                showApp();
+            }
+        }
+
+        function showApp() {
+            document.getElementById('loginScreen').style.display = 'none';
+            document.getElementById('mainApp').style.display = 'block';
+            document.getElementById('userName').textContent = activeUser.name;
+            
+            if (activeUser.role === 'admin') {
+                document.getElementById('userName').classList.add('admin-badge');
+                document.getElementById('adminTab').style.display = 'block';
+            }
+
+            loadPhotos();
+            loadMessages();
+            loadEvents();
+            loadDocuments();
+            if (activeUser.role === 'admin') loadAdmin();
+            subscribeToMessages();
+        }
+
+        function logout() {
+            localStorage.removeItem('currentUserId');
+            location.reload();
+        }
+
+        // Tab switching
+        function switchTab(tab) {
+            document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            
+            event.target.classList.add('active');
+            const contentId = tab === 'admin' ? 'adminTab-content' : tab + 'Tab';
+            document.getElementById(contentId).classList.add('active');
+        }
+
+        // Modals
+        function openModal(name) {
+            document.getElementById(name + 'Modal').classList.add('active');
+        }
+
+        function closeModal(name) {
+            document.getElementById(name + 'Modal').classList.remove('active');
+        }
+
+        // Photo Upload
+        document.getElementById('photoFile').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    const preview = document.getElementById('photoPreview');
+                    preview.src = e.target.result;
+                    preview.style.display = 'block';
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        document.getElementById('photoForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const caption = document.getElementById('photoCaption').value;
+            const file = document.getElementById('photoFile').files[0];
+            
+            if (!file) return;
+
+            document.getElementById('uploadPhotoBtn').disabled = true;
+            document.getElementById('uploadText').style.display = 'none';
+            document.getElementById('uploadSpinner').style.display = 'inline-block';
+
+            try {
+                const fileName = `${Date.now()}-${file.name}`;
+                const { error: uploadError } = await dbClient.storage
+                    .from('community-photos')
+                    .upload(fileName, file);
+
+                if (uploadError) throw uploadError;
+
+                const { data: urlData } = dbClient.storage
+                    .from('community-photos')
+                    .getPublicUrl(fileName);
+
+                const { error: dbError } = await dbClient.from('photos').insert({
+                    caption,
+                    file_path: urlData.publicUrl,
+                    uploaded_by: activeUser.id
+                });
+
+                if (dbError) throw dbError;
+
+                closeModal('uploadPhoto');
+                this.reset();
+                document.getElementById('photoPreview').style.display = 'none';
+                loadPhotos();
+            } catch (error) {
+                alert('Upload failed: ' + error.message);
+            } finally {
+                document.getElementById('uploadPhotoBtn').disabled = false;
+                document.getElementById('uploadText').style.display = 'inline';
+                document.getElementById('uploadSpinner').style.display = 'none';
+            }
+        });
+
+        async function loadPhotos() {
+            const { data } = await dbClient
+                .from('photos')
+                .select(`*, members(name)`)
+                .order('uploaded_at', { ascending: false });
+
+            const container = document.getElementById('photoGallery');
+            
+            if (!data || data.length === 0) {
+                container.innerHTML = '<div class="empty-state"><div class="empty-state-icon">📸</div><p>No photos yet</p></div>';
+                return;
+            }
+
+            container.innerHTML = data.map(photo => `
+                <div class="photo-card">
+                    <img src="${photo.file_path}" alt="${photo.caption}">
+                    <div class="photo-info">
+                        <div class="photo-caption">${photo.caption}</div>
+                        <div class="photo-meta">by ${photo.members?.name || 'Unknown'}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Real-time Messages
+        function subscribeToMessages() {
+            messagesChannel = dbClient
+                .channel('messages-channel')
+                .on('postgres_changes', 
+                    { event: 'INSERT', schema: 'public', table: 'messages' },
+                    (payload) => {
+                        displayMessage(payload.new);
+                    }
+                )
+                .subscribe();
+        }
+
+        async function sendMessage() {
+            const input = document.getElementById('messageInput');
+            const text = input.value.trim();
+            if (!text) return;
+
+            const fakeThreadId = '00000000-0000-0000-0000-000000000000';
+
+            await dbClient.from('messages').insert({
+                thread_id: fakeThreadId,
+                user_id: activeUser.id,
+                text
+            });
+
+            input.value = '';
+        }
+
+        async function loadMessages() {
+            const { data } = await dbClient
+                .from('messages')
+                .select(`*, members(name)`)
+                .order('timestamp', { ascending: true })
+                .limit(50);
+
+            const container = document.getElementById('chatMessages');
+            container.innerHTML = '';
+
+            if (data && data.length > 0) {
+                data.forEach(msg => displayMessage(msg, false));
+            } else {
+                container.innerHTML = '<div class="empty-state"><div class="empty-state-icon">💬</div><p>No messages yet. Start the conversation!</p></div>';
+            }
+
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function displayMessage(msg, append = true) {
+            const container = document.getElementById('chatMessages');
+            const isOwn = msg.user_id === activeUser.id;
+            
+            const msgHTML = `
+                <div class="message-bubble ${isOwn ? 'own' : ''}">
+                    <div class="message-avatar">${(msg.members?.name || 'U').charAt(0).toUpperCase()}</div>
+                    <div class="message-content">
+                        ${!isOwn ? `<div class="message-author">${msg.members?.name || 'Unknown'}</div>` : ''}
+                        <div class="message-text">${msg.text}</div>
+                        <div class="message-time">${new Date(msg.timestamp).toLocaleTimeString()}</div>
+                    </div>
+                </div>
+            `;
+
+            if (append) {
+                const empty = container.querySelector('.empty-state');
+                if (empty) container.innerHTML = '';
+                container.insertAdjacentHTML('beforeend', msgHTML);
+            } else {
+                container.insertAdjacentHTML('beforeend', msgHTML);
+            }
+
+            container.scrollTop = container.scrollHeight;
+        }
+
+        // Events
+        document.getElementById('eventForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const { error } = await dbClient.from('events').insert({
+                title: document.getElementById('eventTitle').value,
+                date: document.getElementById('eventDate').value,
+                location: document.getElementById('eventLocation').value,
+                description: document.getElementById('eventDescription').value,
+                created_by: activeUser.id
+            });
+
+            if (!error) {
+                closeModal('createEvent');
+                this.reset();
+                loadEvents();
+            }
+        });
+
+        async function loadEvents() {
+            const { data } = await dbClient
+                .from('events')
+                .select('*')
+                .gte('date', new Date().toISOString())
+                .order('date', { ascending: true });
+
+            const container = document.getElementById('eventsList');
+
+            if (!data || data.length === 0) {
+                container.innerHTML = '<div class="empty-state"><div class="empty-state-icon">📅</div><p>No upcoming events</p></div>';
+                return;
+            }
+
+            container.innerHTML = data.map(event => `
+                <div class="card event-card">
+                    <div class="event-date">${new Date(event.date).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })}</div>
+                    <div class="event-title">${event.title}</div>
+                    ${event.location ? `<p style="color: var(--text-light); margin: 0.5rem 0;">📍 ${event.location}</p>` : ''}
+                    ${event.description ? `<p style="margin-top: 1rem;">${event.description}</p>` : ''}
+                </div>
+            `).join('');
+        }
+
+        // Documents
+        document.getElementById('docFile').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                document.getElementById('docFileName').textContent = file.name;
+            }
+        });
+
+        document.getElementById('documentForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('docName').value;
+            const category = document.getElementById('docCategory').value;
+            const file = document.getElementById('docFile').files[0];
+
+            if (!file) return;
+
+            document.getElementById('uploadDocBtn').disabled = true;
+            document.getElementById('uploadDocText').style.display = 'none';
+            document.getElementById('uploadDocSpinner').style.display = 'inline-block';
+
+            try {
+                const fileName = `${Date.now()}-${file.name}`;
+                const { error: uploadError } = await dbClient.storage
+                    .from('community-documents')
+                    .upload(fileName, file);
+
+                if (uploadError) throw uploadError;
+
+                const { data: urlData } = dbClient.storage
+                    .from('community-documents')
+                    .getPublicUrl(fileName);
+
+                const { error: dbError } = await dbClient.from('documents').insert({
+                    name,
+                    category,
+                    file_path: urlData.publicUrl,
+                    file_type: file.type,
+                    uploaded_by: activeUser.id
+                });
+
+                if (dbError) throw dbError;
+
+                closeModal('uploadDocument');
+                this.reset();
+                document.getElementById('docFileName').textContent = '';
+                loadDocuments();
+            } catch (error) {
+                alert('Upload failed: ' + error.message);
+            } finally {
+                document.getElementById('uploadDocBtn').disabled = false;
+                document.getElementById('uploadDocText').style.display = 'inline';
+                document.getElementById('uploadDocSpinner').style.display = 'none';
+            }
+        });
+
+        async function loadDocuments() {
+            const { data } = await dbClient
+                .from('documents')
+                .select(`*, members(name)`)
+                .order('uploaded_at', { ascending: false });
+
+            const container = document.getElementById('documentsList');
+
+            if (!data || data.length === 0) {
+                container.innerHTML = '<div class="empty-state" style="grid-column: 1/-1;"><div class="empty-state-icon">📄</div><p>No documents yet</p></div>';
+                return;
+            }
+
+            container.innerHTML = data.map(doc => `
+                <div class="doc-card" onclick="window.open('${doc.file_path}', '_blank')">
+                    <div class="doc-icon">📄</div>
+                    <div class="doc-name">${doc.name}</div>
+                    <div class="doc-meta">${doc.category}<br>by ${doc.members?.name || 'Unknown'}</div>
+                </div>
+            `).join('');
+        }
+
+        // Admin Panel
+        async function loadAdmin() {
+            const { data: all } = await dbClient.from('members').select('*').order('joined_date', { ascending: false });
+
+            const pending = all.filter(m => m.status === 'pending');
+            const approved = all.filter(m => m.status === 'approved');
+
+            const pendingContainer = document.getElementById('pendingMembers');
+            if (pending.length === 0) {
+                pendingContainer.innerHTML = '<p style="color: var(--text-light);">No pending approvals</p>';
+            } else {
+                pendingContainer.innerHTML = pending.map(m => `
+                    <div class="member-card">
+                        <div class="member-avatar">${m.name.charAt(0)}</div>
+                        <div class="member-info">
+                            <div class="member-name">${m.name}</div>
+                            <div class="member-details">${m.email} • Unit ${m.unit}</div>
+                        </div>
+                        <button class="btn btn-small" onclick="approveMember('${m.id}')">Approve</button>
+                        <button class="btn btn-small btn-danger" onclick="rejectMember('${m.id}')">Reject</button>
+                    </div>
+                `).join('');
+            }
+
+            const allContainer = document.getElementById('allMembers');
+            allContainer.innerHTML = approved.map(m => `
+                <div class="member-card">
+                    <div class="member-avatar">${m.name.charAt(0)}</div>
+                    <div class="member-info">
+                        <div class="member-name">${m.name}</div>
+                        <div class="member-details">${m.email} • Unit ${m.unit}</div>
+                    </div>
+                    <span class="status-badge status-approved">${m.role}</span>
+                </div>
+            `).join('');
+        }
+
+        async function approveMember(id) {
+            await dbClient.from('members').update({ status: 'approved' }).eq('id', id);
+            loadAdmin();
+        }
+
+        async function rejectMember(id) {
+            if (confirm('Reject this member request?')) {
+                await dbClient.from('members').delete().eq('id', id);
+                loadAdmin();
+            }
+        }
+
+        // Close modals on outside click
+        document.querySelectorAll('.modal').forEach(modal => {
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
